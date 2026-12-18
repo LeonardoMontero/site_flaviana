@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flaviana Hoffner — Consultoria Imobiliária de Alto Padrão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta fornecida */
+    --navy:#0F172A;
+    --cafe:#2B1D14;
+    --creme:#F2E8DA;
+    --caramelo:#8B735B;
+    --cinza-azul:#3F4A5A;
+
+    /* Derivados e utilitários */
+    --creme-claro:#FAF5EC;
+    --creme-escuro:#E4D7C4;
+    --caramelo-claro:#A68E74;
+    --navy-suave:#1C2840;
+    --texto:#2B1D14;
+    --texto-2:#3F4A5A;
+    --branco:#ffffff;
+
+    --sombra:0 10px 40px rgba(15,23,42,.10);
+    --sombra-forte:0 24px 60px rgba(15,23,42,.20);
+    --fina:1px solid rgba(15,23,42,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;font-weight:300;
+    color:var(--texto);background:var(--creme);
+    line-height:1.7;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .container{width:min(1200px,92%);margin:0 auto}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(242,232,218,.94);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(139,115,91,.18);
+    transition:.4s;
+  }
+  header.scrolled{
+    background:rgba(15,23,42,.96);
+    border-bottom-color:rgba(139,115,91,.35);
+  }
+  header.scrolled .logo .mono{color:var(--creme)}
+  header.scrolled .logo .mono::before{border-color:var(--caramelo-claro)}
+  header.scrolled .logo .name b{color:var(--creme)}
+  header.scrolled .logo .name span{color:var(--caramelo-claro)}
+  header.scrolled .menu a{color:rgba(242,232,218,.78)}
+  header.scrolled .menu a:hover{color:var(--creme)}
+  header.scrolled .burger span{background:var(--creme)}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo .mono{
+    width:46px;height:46px;position:relative;
+    display:grid;place-items:center;
+    font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;
+    color:var(--navy);letter-spacing:-.02em;transition:.35s;
+  }
+  .logo .mono::before{
+    content:'';position:absolute;inset:0;
+    border:1px solid var(--caramelo);
+    border-radius:50%;transition:.35s;
+  }
+  .logo .mono::after{
+    content:'';position:absolute;inset:4px;
+    border:1px solid rgba(139,115,91,.4);
+    border-radius:50%;transition:.35s;
+  }
+  .logo .name{display:flex;flex-direction:column;line-height:1.1}
+  .logo .name b{
+    font-family:'Playfair Display',serif;font-weight:600;
+    font-size:1.15rem;color:var(--navy);letter-spacing:.02em;transition:.35s;
+  }
+  .logo .name span{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:.82rem;color:var(--caramelo);letter-spacing:.14em;transition:.35s;
+  }
+  .menu{display:flex;gap:34px;align-items:center}
+  .menu a{
+    font-size:.82rem;font-weight:500;color:var(--cinza-azul);
+    text-transform:uppercase;letter-spacing:.14em;transition:.25s;
+    position:relative;padding:6px 0;
+  }
+  .menu a:hover{color:var(--navy)}
+  .menu a::after{
+    content:'';position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:var(--caramelo);transition:.4s;
+  }
+  .menu a:hover::after{width:100%}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 30px;font-weight:500;font-size:.82rem;
+    cursor:pointer;border:none;transition:.35s;
+    text-transform:uppercase;letter-spacing:.14em;
+    font-family:'Inter',sans-serif;position:relative;overflow:hidden;
+  }
+  .btn-primary{
+    background:var(--navy);color:var(--creme);
+  }
+  .btn-primary::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,var(--caramelo),var(--caramelo-claro));
+    transform:translateX(-101%);transition:.5s cubic-bezier(.4,0,.2,1);
+  }
+  .btn-primary:hover::before{transform:translateX(0)}
+  .btn-primary span{position:relative;z-index:1;transition:.35s}
+  .btn-primary:hover span{color:var(--creme)}
+  .btn-ghost{
+    background:transparent;border:1px solid var(--navy);color:var(--navy);
+  }
+  .btn-ghost:hover{background:var(--navy);color:var(--creme)}
+  .btn-gold{
+    background:var(--caramelo);color:var(--creme);
+  }
+  .btn-gold:hover{background:var(--caramelo-claro);transform:translateY(-2px);box-shadow:0 10px 28px rgba(139,115,91,.4)}
+
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+  .burger span{width:26px;height:1.5px;background:var(--navy);transition:.3s}
+  .burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.active span:nth-child(2){opacity:0}
+  .burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:160px 0 100px;
+    background:
+      linear-gradient(120deg,rgba(15,23,42,.94) 0%,rgba(15,23,42,.80) 45%,rgba(43,29,20,.45) 100%),
+      url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    color:var(--creme);
+  }
+  .hero::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(139,115,91,.28),transparent 45%);
+    pointer-events:none;
+  }
+  .hero-content{position:relative;z-index:2;max-width:780px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:1.05rem;color:var(--caramelo-claro);margin-bottom:28px;
+    letter-spacing:.04em;
+  }
+  .eyebrow::before{content:'';width:48px;height:1px;background:var(--caramelo)}
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    margin-bottom:26px;color:var(--creme);font-weight:500;
+    letter-spacing:-.015em;
+  }
+  .hero h1 em{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--caramelo-claro);font-weight:400;
+  }
+  .hero p{
+    font-size:1.08rem;color:rgba(242,232,218,.82);
+    max-width:540px;margin-bottom:42px;font-weight:300;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+
+  /* ---------- SEARCH ---------- */
+  .search-wrap{position:relative;margin-top:-58px;z-index:5}
+  .search-box{
+    background:var(--creme-claro);padding:10px;
+    box-shadow:var(--sombra-forte);
+    display:grid;grid-template-columns:repeat(4,1fr) auto;gap:0;
+    border:1px solid rgba(139,115,91,.25);
+  }
+  .search-field{
+    padding:16px 22px;border-right:1px solid rgba(15,23,42,.08);
+    display:flex;flex-direction:column;
+  }
+  .search-field:last-of-type{border-right:none}
+  .search-field label{
+    font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--caramelo);font-weight:500;margin-bottom:4px;
+  }
+  .search-field select,.search-field input{
+    border:none;outline:none;font-family:inherit;font-size:.95rem;
+    color:var(--texto);background:transparent;font-weight:400;cursor:pointer;
+  }
+  .search-box .btn-gold{padding:0 30px}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:70px;border-top:1px solid rgba(15,23,42,.1);
+    border-bottom:1px solid rgba(15,23,42,.1);
+  }
+  .stat{padding:36px 20px;text-align:center;border-right:1px solid rgba(15,23,42,.1)}
+  .stat:last-child{border-right:none}
+  .stat .num{
+    font-family:'Playfair Display',serif;font-size:2.6rem;
+    font-weight:600;color:var(--navy);line-height:1;
+    letter-spacing:-.02em;
+  }
+  .stat .num small{color:var(--caramelo);font-size:1.5rem;font-weight:400}
+  .stat .lbl{
+    font-size:.78rem;color:var(--texto-2);margin-top:12px;
+    text-transform:uppercase;letter-spacing:.14em;font-weight:400;
+  }
+
+  /* ---------- SEÇÕES ---------- */
+  section{padding:120px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 70px}
+  .sec-tag{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--caramelo);font-size:1.05rem;margin-bottom:18px;
+    letter-spacing:.04em;
+  }
+  .sec-tag::before,.sec-tag::after{
+    content:'';width:32px;height:1px;background:var(--caramelo);
+  }
+  .sec-head h2{
+    font-size:clamp(2rem,4.2vw,3rem);color:var(--navy);
+    margin-bottom:18px;font-weight:500;
+  }
+  .sec-head p{color:var(--texto-2);font-size:1.02rem;max-width:560px;margin:0 auto;font-weight:300}
+
+  /* ---------- SOBRE ---------- */
+  .about{background:var(--creme-claro)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+  .about-img{position:relative}
+  .about-img::before{
+    content:'';position:absolute;top:24px;left:24px;right:-24px;bottom:-24px;
+    border:1px solid var(--caramelo);z-index:0;
+  }
+  .about-img img{
+    position:relative;z-index:1;width:100%;height:560px;object-fit:cover;
+  }
+  .about-content .sec-tag{margin-bottom:20px}
+  .about-content h2{
+    font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--navy);
+    margin-bottom:24px;font-weight:500;
+  }
+  .about-content p{
+    color:var(--texto-2);font-size:1rem;margin-bottom:18px;font-weight:300;
+  }
+  .about-signature{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:1.6rem;color:var(--caramelo);margin:28px 0 8px;
+  }
+  .about-role{
+    font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--texto-2);
+  }
+  .about-creci{
+    display:inline-block;margin-top:26px;padding:10px 20px;
+    border:1px solid rgba(15,23,42,.15);font-size:.75rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2);
+  }
+
+  /* ---------- FILTROS ---------- */
+  .filters{display:flex;gap:0;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+  .filter-btn{
+    padding:12px 26px;border:none;background:transparent;
+    color:var(--texto-2);font-weight:400;font-size:.78rem;
+    cursor:pointer;transition:.25s;font-family:'Inter',sans-serif;
+    text-transform:uppercase;letter-spacing:.14em;
+    border-bottom:1px solid transparent;position:relative;
+  }
+  .filter-btn:hover{color:var(--navy)}
+  .filter-btn.active{color:var(--navy)}
+  .filter-btn.active::after{
+    content:'';position:absolute;bottom:0;left:26px;right:26px;
+    height:1px;background:var(--caramelo);
+  }
+
+  /* ---------- CARDS ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:36px}
+  .card{
+    background:var(--creme-claro);transition:.45s;
+    display:flex;flex-direction:column;position:relative;
+    border:1px solid rgba(139,115,91,.18);
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:var(--sombra)}
+  .card-img{position:relative;height:280px;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:1s cubic-bezier(.4,0,.2,1)}
+  .card:hover .card-img img{transform:scale(1.07)}
+  .card-img::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(15,23,42,.55),transparent 45%);
+    pointer-events:none;
+  }
+  .card-tag{
+    position:absolute;top:18px;left:18px;padding:8px 16px;
+    font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;
+    background:rgba(242,232,218,.95);color:var(--navy);
+    backdrop-filter:blur(6px);
+  }
+  .card-tag.venda{background:var(--navy);color:var(--creme)}
+  .card-tag.aluguel{background:var(--caramelo);color:var(--creme)}
+  .card-fav{
+    position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;
+    background:rgba(242,232,218,.92);display:grid;place-items:center;
+    cursor:pointer;border:none;font-size:1rem;transition:.25s;z-index:2;
+    backdrop-filter:blur(6px);
+  }
+  .card-fav:hover{transform:scale(1.1);background:var(--creme-claro)}
+  .card-body{padding:28px 26px 26px;flex:1;display:flex;flex-direction:column}
+  .card-price{
+    font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:600;
+    color:var(--navy);margin-bottom:8px;letter-spacing:-.01em;
+  }
+  .card-price small{font-size:.78rem;color:var(--texto-2);font-weight:300;font-family:'Inter',sans-serif;letter-spacing:.04em}
+  .card-title{
+    font-size:1.05rem;font-weight:500;color:var(--texto);margin-bottom:8px;
+    font-family:'Inter',sans-serif;letter-spacing:-.005em;
+  }
+  .card-loc{
+    display:flex;align-items:center;gap:6px;
+    color:var(--texto-2);font-size:.85rem;margin-bottom:22px;font-weight:300;
+  }
+  .card-feats{
+    display:flex;gap:18px;padding-top:18px;border-top:1px solid rgba(15,23,42,.08);
+    margin-top:auto;font-size:.8rem;color:var(--texto-2);
+    text-transform:uppercase;letter-spacing:.08em;font-weight:400;
+  }
+
+  /* ---------- POR QUE ---------- */
+  .why{background:var(--navy);color:var(--creme);position:relative;overflow:hidden}
+  .why::before{
+    content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+    border:1px solid rgba(139,115,91,.25);border-radius:50%;
+  }
+  .why::after{
+    content:'';position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;
+    border:1px solid rgba(139,115,91,.18);border-radius:50%;
+  }
+  .why .sec-head{position:relative;z-index:1}
+  .why .sec-tag{color:var(--caramelo-claro)}
+  .why .sec-tag::before,.why .sec-tag::after{background:var(--caramelo)}
+  .why .sec-head h2{color:var(--creme)}
+  .why .sec-head p{color:rgba(242,232,218,.72)}
+  .why-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    position:relative;z-index:1;
+    border-top:1px solid rgba(139,115,91,.28);
+    border-left:1px solid rgba(139,115,91,.28);
+  }
+  .why-card{
+    padding:44px 36px;
+    border-right:1px solid rgba(139,115,91,.28);
+    border-bottom:1px solid rgba(139,115,91,.28);
+    transition:.4s;position:relative;overflow:hidden;
+  }
+  .why-card::before{
+    content:'';position:absolute;inset:0;
+    background:rgba(139,115,91,.10);transform:translateY(101%);
+    transition:.5s cubic-bezier(.4,0,.2,1);
+  }
+  .why-card:hover::before{transform:translateY(0)}
+  .why-ico{
+    font-size:1.8rem;margin-bottom:22px;
+    color:var(--caramelo-claro);position:relative;z-index:1;
+  }
+  .why-card h3{
+    font-size:1.2rem;color:var(--creme);margin-bottom:12px;
+    font-weight:500;position:relative;z-index:1;
+  }
+  .why-card p{
+    color:rgba(242,232,218,.68);font-size:.92rem;
+    position:relative;z-index:1;font-weight:300;line-height:1.7;
+  }
+
+  /* ---------- COMO FUNCIONA ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .step{
+    padding:36px 28px;position:relative;
+    border-left:1px solid rgba(15,23,42,.1);
+  }
+  .step:last-child{border-right:1px solid rgba(15,23,42,.1)}
+  .step-num{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:3.2rem;font-weight:400;color:var(--caramelo);
+    line-height:1;margin-bottom:20px;letter-spacing:-.02em;
+  }
+  .step h3{font-size:1.1rem;color:var(--navy);margin-bottom:10px;font-weight:500}
+  .step p{color:var(--texto-2);font-size:.88rem;font-weight:300;line-height:1.7}
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .testi{background:var(--creme)}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .testi-card{
+    background:var(--creme-claro);padding:44px 36px;position:relative;
+    border-top:2px solid var(--caramelo);
+  }
+  .testi-card::before{
+    content:'"';position:absolute;top:14px;right:24px;
+    font-family:'Playfair Display',serif;font-size:5rem;
+    color:var(--caramelo);opacity:.25;line-height:1;
+  }
+  .testi-card p{
+    color:var(--texto);font-size:.98rem;margin-bottom:28px;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-weight:400;line-height:1.6;position:relative;z-index:1;
+  }
+  .testi-user{display:flex;align-items:center;gap:14px}
+  .testi-user .avatar{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--navy);color:var(--caramelo-claro);
+    display:grid;place-items:center;font-family:'Playfair Display',serif;
+    font-size:1rem;font-weight:600;letter-spacing:.04em;
+  }
+  .testi-user strong{display:block;font-size:.92rem;color:var(--navy);font-weight:500}
+  .testi-user span{font-size:.78rem;color:var(--texto-2);letter-spacing:.04em}
+
+  /* ---------- CONTATO ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+  .contact-info .sec-tag{margin-bottom:20px}
+  .contact-info h2{
+    font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--navy);
+    margin-bottom:20px;font-weight:500;
+  }
+  .contact-info > p{color:var(--texto-2);margin-bottom:38px;font-weight:300}
+  .contact-item{display:flex;gap:18px;margin-bottom:26px;align-items:flex-start}
+  .contact-item .ico{
+    width:44px;height:44px;flex-shrink:0;
+    display:grid;place-items:center;font-size:1.15rem;
+    color:var(--caramelo);border:1px solid rgba(139,115,91,.5);
+    border-radius:50%;
+  }
+  .contact-item strong{
+    display:block;color:var(--navy);font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.14em;
+    font-weight:500;margin-bottom:4px;
+  }
+  .contact-item span{color:var(--texto-2);font-size:.95rem;font-weight:300}
+
+  form{
+    background:var(--creme-claro);padding:44px;
+    border:1px solid rgba(15,23,42,.1);position:relative;
+  }
+  form::before{
+    content:'';position:absolute;top:14px;left:14px;right:-14px;bottom:-14px;
+    border:1px solid var(--caramelo);z-index:-1;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .field{margin-bottom:22px}
+  .field label{
+    display:block;font-size:.72rem;font-weight:500;
+    color:var(--navy);margin-bottom:8px;
+    text-transform:uppercase;letter-spacing:.14em;
+  }
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 0;border:none;
+    border-bottom:1px solid rgba(15,23,42,.22);
+    font-family:'Inter',sans-serif;font-size:.95rem;font-weight:300;
+    outline:none;transition:.25s;background:transparent;color:var(--texto);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-bottom-color:var(--caramelo);
+  }
+  .field textarea{resize:vertical;min-height:90px}
+  form .btn-primary{width:100%;justify-content:center;padding:18px}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--cafe);color:rgba(242,232,218,.72);
+    padding:90px 0 0;position:relative;overflow:hidden;
+  }
+  footer::before{
+    content:'';position:absolute;top:-120px;right:-120px;
+    width:500px;height:500px;border:1px solid rgba(139,115,91,.18);
+    border-radius:50%;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1.8fr 1fr 1fr 1.5fr;
+    gap:50px;padding-bottom:60px;position:relative;z-index:1;
+  }
+  .footer-grid .logo .mono{color:var(--caramelo-claro)}
+  .footer-grid .logo .mono::before{border-color:var(--caramelo)}
+  .footer-grid .logo .mono::after{border-color:rgba(139,115,91,.4)}
+  .footer-grid .logo .name b{color:var(--creme)}
+  .footer-grid .logo .name span{color:var(--caramelo-claro)}
+  .footer-grid > div > p{font-size:.9rem;line-height:1.8;margin-top:20px;font-weight:300}
+  .footer-col h4{
+    color:var(--creme);font-size:.78rem;margin-bottom:22px;
+    text-transform:uppercase;letter-spacing:.16em;font-weight:500;
+    font-family:'Inter',sans-serif;
+  }
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:12px}
+  .footer-col a{font-size:.88rem;transition:.25s;font-weight:300}
+  .footer-col a:hover{color:var(--caramelo-claro);padding-left:6px}
+  .socials{display:flex;gap:10px;margin-top:22px}
+  .socials a{
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(139,115,91,.45);
+    display:grid;place-items:center;transition:.25s;font-size:.95rem;
+    color:var(--caramelo-claro);
+  }
+  .socials a:hover{background:var(--caramelo);color:var(--cafe);transform:translateY(-3px);border-color:var(--caramelo)}
+  .footer-bottom{
+    border-top:1px solid rgba(139,115,91,.22);padding:26px 0;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+    font-size:.8rem;letter-spacing:.04em;position:relative;z-index:1;font-weight:300;
+  }
+  .footer-bottom span{color:rgba(242,232,218,.55)}
+
+  /* ---------- WHATSAPP ---------- */
+  .wa{
+    position:fixed;bottom:26px;right:26px;z-index:90;
+    width:58px;height:58px;border-radius:50%;
+    background:#25d366;color:#fff;display:grid;place-items:center;
+    box-shadow:0 10px 30px rgba(37,211,102,.4);
+    transition:.3s;font-size:1.5rem;
+  }
+  .wa:hover{transform:scale(1.1) translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,.55)}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.4,0,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* ---------- RESPONSIVO ---------- */
+  @media(max-width:1000px){
+    .about-grid{grid-template-columns:1fr;gap:60px}
+    .about-img img{height:480px}
+    .search-box{grid-template-columns:1fr 1fr}
+    .search-box .btn-gold{grid-column:1/-1;padding:18px}
+    .search-field{border-right:none;border-bottom:1px solid rgba(15,23,42,.08)}
+    .why-grid,.testi-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .step{border-bottom:1px solid rgba(15,23,42,.1)}
+    .contact-grid{grid-template-columns:1fr;gap:50px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .menu{gap:24px}
+    .menu a{font-size:.72rem}
+  }
+  @media(max-width:640px){
+    .menu{
+      position:fixed;top:82px;left:0;right:0;background:var(--creme);
+      flex-direction:column;padding:32px 24px;gap:24px;
+      box-shadow:var(--sombra);transform:translateY(-150%);
+      transition:.4s;border-bottom:1px solid rgba(139,115,91,.25);
+    }
+    .menu.open{transform:translateY(0)}
+    .menu a{font-size:.85rem}
+    .burger{display:flex}
+    .logo .name b{font-size:1rem}
+    .logo .name span{font-size:.72rem}
+    .hero{padding:130px 0 70px;min-height:auto}
+    .search-wrap{margin-top:30px}
+    .search-box{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;margin-top:50px}
+    .stat{border-bottom:1px solid rgba(15,23,42,.1)}
+    .stat:nth-child(2){border-right:none}
+    .why-grid,.testi-grid,.steps,.footer-grid{grid-template-columns:1fr}
+    .step{border-left:none;border-bottom:1px solid rgba(15,23,42,.1)}
+    .form-row{grid-template-columns:1fr}
+    form{padding:28px}
+    section{padding:80px 0}
+    .about-img::before{top:16px;left:16px;right:-16px;bottom:-16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="mono">FH</span>
+      <span class="name">
+        <b>Flaviana Hoffner</b>
+        <span>Consultoria Imobiliária</span>
+      </span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#imoveis">Imóveis</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Consultoria imobiliária de alto padrão</span>
+      <h1>Seu próximo <em>lar</em> merece uma curadoria à altura</h1>
+      <p>Assessoria personalizada na compra, venda e locação de imóveis exclusivos. Cada imóvel é escolhido a dedo, cada cliente, atendido como único.</p>
+      <div class="hero-actions">
+        <a href="#imoveis" class="btn btn-gold">Ver imóveis</a>
+        <a href="#contato" class="btn btn-ghost" style="border-color:rgba(242,232,218,.5);color:var(--creme)">Falar com Flaviana</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<div class="container search-wrap">
+  <div class="search-box">
+    <div class="search-field">
+      <label>Tipo</label>
+      <select>
+        <option>Qualquer tipo</option><option>Casa</option>
+        <option>Apartamento</option><option>Cobertura</option><option>Terreno</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Finalidade</label>
+      <select><option>Comprar</option><option>Alugar</option></select>
+    </div>
+    <div class="search-field">
+      <label>Região</label>
+      <select>
+        <option>São Paulo - SP</option><option>Rio de Janeiro - RJ</option>
+        <option>Belo Horizonte - MG</option><option>Curitiba - PR</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Faixa de preço</label>
+      <select>
+        <option>Qualquer valor</option><option>Até R$ 500 mil</option>
+        <option>R$ 500 mil a R$ 1 mi</option><option>R$ 1 mi a R$ 2 mi</option>
+        <option>Acima de R$ 2 mi</option>
+      </select>
+    </div>
+    <button class="btn btn-gold">Buscar</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="num" data-count="1200">0<small>+</small></div><div class="lbl">Imóveis vendidos</div></div>
+    <div class="stat"><div class="num" data-count="850">0<small>+</small></div><div class="lbl">Famílias atendidas</div></div>
+    <div class="stat"><div class="num" data-count="15">0<small>+</small></div><div class="lbl">Anos de mercado</div></div>
+    <div class="stat"><div class="num" data-count="98">0<small>%</small></div><div class="lbl">Clientes satisfeitos</div></div>
+  </div>
+</div>
+
+<!-- ================= SOBRE ================= -->
+<section class="about" id="sobre">
+  <div class="container about-grid reveal">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Flaviana Hoffner">
+    </div>
+    <div class="about-content">
+      <span class="sec-tag">Sobre</span>
+      <h2>Flaviana Hoffner</h2>
+      <p>Com mais de 15 anos dedicados ao mercado imobiliário de alto padrão, Flaviana construiu uma trajetória marcada pela discrição, pelo cuidado com cada detalhe e pela relação de confiança que mantém com seus clientes.</p>
+      <p>Especialista em imóveis exclusivos nas principais regiões do país, ela oferece uma consultoria personalizada — do primeiro contato à entrega das chaves — garantindo que cada negociação seja conduzida com absoluta segurança jurídica e sensibilidade.</p>
+      <p>Mais do que uma corretora, Flaviana é uma conselheira: alguém que ouve, entende e traduz o que o cliente procura em endereços que fazem sentido para a sua vida.</p>
+      <div class="about-signature">Flaviana Hoffner</div>
+      <div class="about-role">Diretora & Corretora Responsável</div>
+      <span class="about-creci">CRECI 12345-J</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMÓVEIS ================= -->
+<section id="imoveis">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Portfólio</span>
+      <h2>Imóveis em destaque</h2>
+      <p>Uma seleção cuidadosa de oportunidades exclusivas, escolhidas a dedo para você.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="venda">À venda</button>
+      <button class="filter-btn" data-filter="aluguel">Para alugar</button>
+      <button class="filter-btn" data-filter="casa">Casas</button>
+      <button class="filter-btn" data-filter="apartamento">Apartamentos</button>
+    </div>
+
+    <div class="cards" id="cards">
+      <article class="card reveal" data-cat="venda casa">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80" alt="Casa de alto padrão">
+          <span class="card-tag venda">Venda</span>
+          <button class="card-fav">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 3.850.000</div>
+          <h3 class="card-title">Casa contemporânea com piscina</h3>
+          <div class="card-loc">📍 Alphaville, São Paulo - SP</div>
+          <div class="card-feats"><span>4 suítes</span><span>5 banh.</span><span>4 vagas</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="venda apartamento">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Apartamento">
+          <span class="card-tag venda">Venda</span>
+          <button class="card-fav">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 2.180.000</div>
+          <h3 class="card-title">Apartamento com vista panorâmica</h3>
+          <div class="card-loc">📍 Vila Nova Conceição, SP</div>
+          <div class="card-feats"><span>3 quartos</span><span>4 banh.</span><span>2 vagas</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="aluguel casa">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Casa em condomínio">
+          <span class="card-tag aluguel">Aluguel</span>
+          <button class="card-fav">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 12.000 <small>/mês</small></div>
+          <h3 class="card-title">Casa em condomínio fechado</h3>
+          <div class="card-loc">📍 Barra da Tijuca, Rio - RJ</div>
+          <div class="card-feats"><span>4 quartos</span><span>4 banh.</span><span>3 vagas</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="venda apartamento">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Cobertura duplex">
+          <span class="card-tag venda">Venda</span>
+          <button class="card-fav">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 4.500.000</div>
+          <h3 class="card-title">Cobertura duplex de altíssimo padrão</h3>
+          <div class="card-loc">📍 Jardins, São Paulo - SP</div>
+          <div class="card-feats"><span>4 suítes</span><span>5 banh.</span><span>4 vagas</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="aluguel apartamento">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80" alt="Apartamento mobiliado">
+          <span class="card-tag aluguel">Aluguel</span>
+          <button class="card-fav">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 6.800 <small>/mês</small></div>
+          <h3 class="card-title">Apartamento mobiliado e assinado</h3>
+          <div class="card-loc">📍 Savassi, Belo Horizonte - MG</div>
+          <div class="card-feats"><span>2 quartos</span><span>2 banh.</span><span>2 vagas</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="venda casa">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80" alt="Casa em Gramado">
+          <span class="card-tag venda">Venda</span>
+          <button class="card-fav">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 2.750.000</div>
+          <h3 class="card-title">Casa de campo com amplo jardim</h3>
+          <div class="card-loc">📍 Gramado, Rio Grande do Sul - RS</div>
+          <div class="card-feats"><span>4 quartos</span><span>3 banh.</span><span>3 vagas</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POR QUE ================= -->
+<section class="why" id="diferenciais">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Diferenciais</span>
+      <h2>Por que escolher a Flaviana</h2>
+      <p>Mais que uma corretora, uma parceira dedicada a realizar o seu próximo capítulo.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-ico">✦</div><h3>Curadoria pessoal</h3><p>Cada imóvel é selecionado com base no seu perfil, estilo de vida e aspirações — nada de opções genéricas.</p></div>
+      <div class="why-card reveal"><div class="why-ico">✦</div><h3>Discrição absoluta</h3><p>Negociações conduzidas com total confidencialidade, respeitando o tempo e a privacidade de cada cliente.</p></div>
+      <div class="why-card reveal"><div class="why-ico">✦</div><h3>Assessoria jurídica</h3><p>Todo processo é acompanhado por especialistas, garantindo segurança do primeiro contato à escritura.</p></div>
+      <div class="why-card reveal"><div class="why-ico">✦</div><h3>Portfólio exclusivo</h3><p>Acesso a imóveis off-market e oportunidades que não chegam ao mercado tradicional.</p></div>
+      <div class="why-card reveal"><div class="why-ico">✦</div><h3>Atendimento dedicado</h3><p>Você fala diretamente com a Flaviana — sem intermediários, sem ruídos na comunicação.</p></div>
+      <div class="why-card reveal"><div class="why-ico">✦</div><h3>Rede de parceiros</h3><p>Arquitetos, advogados e engenheiros de confiança para apoiar cada etapa do seu projeto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section id="como">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Processo</span>
+      <h2>Como conduzimos seu atendimento</h2>
+      <p>Um método discreto e minucioso, pensado para tornar cada etapa simples e segura.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">01</div><h3>Conversa inicial</h3><p>Entendemos seu momento, desejos e referências. Nada avança antes de ouvir com atenção.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Curadoria exclusiva</h3><p>Montamos uma seleção sob medida com imóveis que realmente conversam com o seu perfil.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Visitas privadas</h3><p>Agendamos visitas reservadas, no seu tempo, com acompanhamento integral da Flaviana.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Fechamento seguro</h3><p>Conduzimos a negociação e toda a documentação, garantindo tranquilidade do início ao fim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="testi" id="depoimentos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Depoimentos</span>
+      <h2>Histórias de quem confiou</h2>
+      <p>Relatos reais de clientes que encontraram seu endereço ideal com a Flaviana.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p>Flaviana tem um olhar sensível que poucos profissionais têm. Encontrou exatamente o que buscávamos, mesmo antes de sabermos descrever. Uma experiência impecável do início ao fim.</p>
+        <div class="testi-user"><div class="avatar">MC</div><div><strong>Mariana Costa</strong><span>Compradora · São Paulo</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <p>Profissionalismo, discrição e cuidado em cada detalhe. Conseguiu realizar a venda do nosso imóvel em tempo recorde, com uma negociação conduzida de forma impecável.</p>
+        <div class="testi-user"><div class="avatar">RS</div><div><strong>Ricardo Silva</strong><span>Proprietário · Rio de Janeiro</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <p>Estava perdida no processo de compra do primeiro imóvel e a Flaviana me conduziu com paciência e elegância em cada etapa. Recomendo sem hesitar.</p>
+        <div class="testi-user"><div class="avatar">JA</div><div><strong>Juliana Almeida</strong><span>Compradora · Belo Horizonte</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section id="contato">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="sec-tag">Contato</span>
+        <h2>Vamos conversar sobre o seu próximo endereço</h2>
+        <p>Preencha o formulário ou fale diretamente com a Flaviana. Cada mensagem é lida e respondida pessoalmente em até 24 horas úteis.</p>
+        <div class="contact-item"><div class="ico">✆</div><div><strong>Telefone</strong><span>(11) 4002-8922</span></div></div>
+        <div class="contact-item"><div class="ico">✉</div><div><strong>E-mail</strong><span>contato@flavianahoffner.com.br</span></div></div>
+        <div class="contact-item"><div class="ico">◉</div><div><strong>Endereço</strong><span>Av. Paulista, 1000 — São Paulo, SP</span></div></div>
+        <div class="contact-item"><div class="ico">◔</div><div><strong>Horário</strong><span>Seg a Sex, 8h às 18h · Sáb, 9h às 13h</span></div></div>
+      </div>
+
+      <form class="reveal" onsubmit="event.preventDefault(); alert('Obrigada pela mensagem! Em breve entrarei em contato pessoalmente.'); this.reset();">
+        <div class="form-row">
+          <div class="field"><label>Nome completo</label><input type="text" required placeholder="Seu nome"></div>
+          <div class="field"><label>Telefone</label><input type="tel" required placeholder="(11) 99999-9999"></div>
+        </div>
+        <div class="field"><label>E-mail</label><input type="email" required placeholder="seu@email.com"></div>
+        <div class="form-row">
+          <div class="field">
+            <label>Interesse</label>
+            <select><option>Comprar imóvel</option><option>Alugar imóvel</option><option>Vender meu imóvel</option><option>Anunciar para locação</option></select>
+          </div>
+          <div class="field"><label>Região de interesse</label><input type="text" placeholder="Ex: São Paulo"></div>
+        </div>
+        <div class="field"><label>Mensagem</label><textarea placeholder="Conte-me um pouco sobre o que você procura..."></textarea></div>
+        <button type="submit" class="btn btn-primary"><span>Enviar mensagem</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">
+          <span class="mono">FH</span>
+          <span class="name"><b>Flaviana Hoffner</b><span>Consultoria Imobiliária</span></span>
+        </a>
+        <p>Consultoria imobiliária de alto padrão para quem busca mais do que um imóvel: um endereço com significado.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">◐</a>
+          <a href="#" aria-label="Facebook">◑</a>
+          <a href="#" aria-label="WhatsApp">◒</a>
+          <a href="#" aria-label="LinkedIn">◓</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre</a></li>
+          <li><a href="#imoveis">Imóveis</a></li><li><a href="#diferenciais">Diferenciais</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#">Compra de imóveis</a></li><li><a href="#">Locação</a></li>
+          <li><a href="#">Avaliação</a></li><li><a href="#">Consultoria</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:.88rem;margin-bottom:18px;">Receba oportunidades exclusivas com curadoria da Flaviana.</p>
+        <form onsubmit="event.preventDefault(); alert('Inscrição confirmada!'); this.reset();" style="box-shadow:none;padding:0;background:transparent;border:none;">
+          <div class="field" style="margin-bottom:14px;">
+            <input type="email" placeholder="seu@email.com" required style="color:var(--creme);border-bottom-color:rgba(139,115,91,.5)">
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">Quero receber</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Flaviana Hoffner · Consultoria Imobiliária</span>
+      <span>CRECI 12345-J · Política de Privacidade</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP ================= -->
+<a href="https://wa.me/551140028922" class="wa" target="_blank" aria-label="WhatsApp">✆</a>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    menu.classList.toggle('open');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('active'); menu.classList.remove('open');
+  }));
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#cards .card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (f === 'todos' || card.dataset.cat.includes(f)) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('.card-fav').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '❤️' ? '🤍' : '❤️';
+    });
+  });
+
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCounter = el => {
+    const target = +el.dataset.count, step = Math.max(1, Math.floor(target/60));
+    const suffix = el.querySelector('small')?.outerHTML || '';
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.innerHTML = current + suffix;
+    }, 20);
+  };
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { animateCounter(entry.target); counterObs.unobserve(entry.target); }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(c => counterObs.observe(c));
+
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); revealObs.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>
